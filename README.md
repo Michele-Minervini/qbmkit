@@ -3,7 +3,7 @@
 [![CI](https://github.com/Michele-Minervini/qbmkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Michele-Minervini/qbmkit/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/qbmkit.svg?cacheSeconds=1800)](https://pypi.org/project/qbmkit/)
 [![Python](https://img.shields.io/pypi/pyversions/qbmkit.svg?cacheSeconds=1800)](https://pypi.org/project/qbmkit/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Michele-Minervini/qbmkit/blob/main/LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21844741.svg)](https://doi.org/10.5281/zenodo.21844741)
 
 **The unifying, open-source library for Quantum Boltzmann Machines (QBMs)** — the
@@ -55,7 +55,7 @@ Every QBM is a parameterized Gibbs state `ρ(θ) = e^(−G(θ))/Z` (optionally w
 by real-time evolution, optionally with hidden units). Every gradient and every
 quantum-Fisher-information metric is a thin recombination of one primitive — the
 belief-propagation channel `Φ_θ`. Implement those once and the whole field
-follows. See [`DESIGN.md`](DESIGN.md).
+follows. See [`DESIGN.md`](https://github.com/Michele-Minervini/qbmkit/blob/main/DESIGN.md).
 
 ## Architecture
 
@@ -112,7 +112,7 @@ pytest                           # 423 tests
 
 ## Tutorials
 
-Guided Jupyter notebooks (theory + code + plots) live in [`notebooks/`](notebooks/):
+Guided Jupyter notebooks (theory + code + plots) live in [`notebooks/`](https://github.com/Michele-Minervini/qbmkit/tree/main/notebooks):
 
 1. **Theory and your first QBM** — the Gibbs-state model and the belief-propagation primitive.
 2. **Generative modelling** — learn bars-and-stripes; fully-visible vs hidden units.
@@ -192,7 +192,7 @@ run on any backend:
   dimension 4, where a dense density matrix would need ~17 TB, and `qbm.learn` recovers
   all 59 parameters of a 20-qubit Ising chain to 2e-3 in about 100 s. Nothing of size
   `4ⁿ` is built on that path — the data enter through their moments, read from the Pauli
-  labels ([example 06](examples/06_tensor_network_scaling.py)). Metrics and the energy
+  labels ([example 06](https://github.com/Michele-Minervini/qbmkit/blob/main/examples/06_tensor_network_scaling.py)). Metrics and the energy
   gradient are not available there and raise a clear error.
 - **`pauli_propagation`** — thermal state as a **sparse sum of Pauli strings** evolved
   under imaginary time (arXiv:2602.04878). Exact for commuting (classical) Hamiltonians,
@@ -260,7 +260,7 @@ built from *tilt partners* of the Hamiltonian's Pauli terms, which makes it **ex
 commuting Hamiltonians** and systematically improvable otherwise. `A` and `C` are also
 implemented as Hadamard tests, checked against the exact route to ~1e-15. The reported
 **McLachlan residual** is a genuine error bar: computable from measurements, so it works
-where fidelity does not. See [notebook 11](notebooks/11_varqite_gibbs_preparation.ipynb).
+where fidelity does not. See [notebook 11](https://github.com/Michele-Minervini/qbmkit/blob/main/notebooks/11_varqite_gibbs_preparation.ipynb).
 
 The whole training loop runs on it — no eigendecomposition anywhere:
 
@@ -275,7 +275,7 @@ go; guard them on the same measurable residual —
 `qbm.fit(..., stop=lambda s, m: s.varqite_result().residual > 0.05)` — and keep the best
 state that passed the guard, not the last one: depending on floating-point details the
 guard fires a few steps before the run collapses or only once it has. Worked
-through in [notebook 12](notebooks/12_training_a_qbm_with_varqite.ipynb).
+through in [notebook 12](https://github.com/Michele-Minervini/qbmkit/blob/main/notebooks/12_training_a_qbm_with_varqite.ipynb).
 
 Honest scope: expectations, generative gradients, sampling, the energy gradient and the
 information matrices are measurable. Entropy, `log Z`, free energy and the SDP dual
@@ -307,7 +307,7 @@ small-coefficient (`coeff_cutoff`) or high-weight (`max_weight`) terms **after e
 gate**, as the reference implementation does, so the sum never holds more than twice
 what it keeps and the cost follows the retained strings: a 20-qubit chain builds in half
 a second while holding at most 2,700 strings (cutoff `1e-3`, weight ≤ 3), and a 16-qubit
-model trains through `qbm.learn` ([example 09](examples/09_pauli_propagation.py)). Truncation trades retained terms for
+model trains through `qbm.learn` ([example 09](https://github.com/Michele-Minervini/qbmkit/blob/main/examples/09_pauli_propagation.py)). Truncation trades retained terms for
 accuracy — moderate truncation reaches full training accuracy at a fraction of the
 terms, and notebook 13 maps the cost/accuracy frontier of both knobs across a training
 run (coefficient truncation dominates for densely-connected targets). The cutoff has to
@@ -324,18 +324,18 @@ at any truncation; the raw diagonal is `state.pauli_sum().probabilities()`. A QB
 through the unchanged `qbm.learn` API and matches exact
 training (KL to ~4e-5). Same honest scope as the other expectation-based backends: metrics,
 the energy gradient, `log Z` and the entropy raise a clear error. Pure NumPy, no
-dependency. See [notebook 13](notebooks/13_pauli_propagation_qbm.ipynb); the
+dependency. See [notebook 13](https://github.com/Michele-Minervini/qbmkit/blob/main/notebooks/13_pauli_propagation_qbm.ipynb); the
 high-performance many-qubit implementation is
 [`PauliPropagation.jl`](https://github.com/Michele-Minervini/PauliSampling.jl).
 
 ## Hidden units at scale: the Gibbs map
 
 Hidden-unit models used to be capped at the dense ceiling, because the exact likelihood
-gradient ([`MarginalNLL`](src/qbm/losses/likelihood.py)) needs `d_j ρ` — which no scalable
+gradient ([`MarginalNLL`](https://github.com/Michele-Minervini/qbmkit/blob/main/src/qbm/losses/likelihood.py)) needs `d_j ρ` — which no scalable
 backend can form. And the block-Gibbs contrastive-divergence alternative is *biased* when
 the hidden operators don't commute.
 
-[`qbm.gibbs_map`](src/qbm/gibbs_map.py) removes both problems at once. Because the visible
+[`qbm.gibbs_map`](https://github.com/Michele-Minervini/qbmkit/blob/main/src/qbm/gibbs_map.py) removes both problems at once. Because the visible
 register is diagonal, `G(θ)` is block diagonal in the visible basis, `G = ⊕ᵥ G_h(v)`, so the
 hidden register can be **traced out exactly** instead of sampled:
 
@@ -413,25 +413,24 @@ qbm.available()                     # {'model': [...], 'loss': [...], ...}
 ```
 
 A new **model** needs no new losses or metrics, and a new **backend** needs no
-changes anywhere else — see [`CONTRIBUTING.md`](CONTRIBUTING.md). For a guided,
+changes anywhere else — see [`CONTRIBUTING.md`](https://github.com/Michele-Minervini/qbmkit/blob/main/CONTRIBUTING.md). For a guided,
 dependency-ordered walk through the whole codebase — what each module claims, how to
 verify it, and what to be able to answer — see the
-[codebase tour](docs/codebase-tour.md).
+[codebase tour](https://github.com/Michele-Minervini/qbmkit/blob/main/docs/codebase-tour.md).
 
 ## Status
 
-> `main` is ahead of the latest release (0.12.1). The generator-set API described above —
-> `pauli_pool(n, terms=..., connectivity=...)`, the coupling graphs, `visible_paulis` —
-> and training past the dense ceiling through `qbm.learn` ship in 0.13; until then
-> install from source to use them.
+v0.13. What changed, including the breaking changes and how to migrate, is in the
+[changelog](https://github.com/Michele-Minervini/qbmkit/blob/main/CHANGELOG.md).
 
-v0.12 — one-call **task layer** (generative, ground state, state learning,
+In the library: a one-call **task layer** (generative, ground state, state learning,
 free energy, **SDP**); dense + statevector (TFD purification + shots) + **JAX
 autodiff** + **tensor-network** + **circuit** + **Pauli-propagation** backends behind a
 registry seam, with **VarQITE** variational Gibbs preparation on the circuit route and
 imaginary-time **Pauli propagation** (sparse-Pauli engine + locally normalised sampler);
 sample-based
-training (block-Gibbs / contrastive divergence); fully-visible (on any coupling graph),
+training (block-Gibbs / contrastive divergence); training past the dense ceiling on the
+tensor-network and Pauli-propagation backends; fully-visible (on any coupling graph),
 visible+hidden (classical, semi-quantum or fully quantum RBM), **semi-quantum RBM**
 (closed-form) and **Evolved QBM** models; relative-entropy /
 energy / marginal-NLL / sqRBM-NLL / free-energy / quantum-target-relative-entropy /
@@ -441,9 +440,9 @@ with Kubo–Mori / Fisher–Bures / Wigner–Yanase as special cases);
 barren-plateau diagnostics. **423 tests** across seven tiers — exact oracles, finite
 differences, autodiff (~1e-15), cross-backend agreement, strong duality/KKT with an
 independent reference SDP solver, **four paper reproductions**
-([`tests/reproductions/`](tests/reproductions)), Hypothesis property-based tests, and
-a [scaling benchmark](benchmarks/scaling.py) — green on Python 3.9–3.13 × {core, jax}
-× {Linux, macOS}. See the roadmap in [`DESIGN.md`](DESIGN.md).
+([`tests/reproductions/`](https://github.com/Michele-Minervini/qbmkit/tree/main/tests/reproductions)), Hypothesis property-based tests, and
+a [scaling benchmark](https://github.com/Michele-Minervini/qbmkit/blob/main/benchmarks/scaling.py) — green on Python 3.9–3.13 × {core, jax}
+× {Linux, macOS}. See the roadmap in [`DESIGN.md`](https://github.com/Michele-Minervini/qbmkit/blob/main/DESIGN.md).
 
 ## How to cite
 
@@ -465,7 +464,7 @@ its own version DOI if you need to pin one.
 }
 ```
 
-GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff) and will
+GitHub's **Cite this repository** button reads [`CITATION.cff`](https://github.com/Michele-Minervini/qbmkit/blob/main/CITATION.cff) and will
 produce the same thing.
 
 ## License

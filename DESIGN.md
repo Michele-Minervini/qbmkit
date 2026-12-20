@@ -421,7 +421,7 @@ an exact oracle, and the suite (100+ tests) gates every change across seven tier
   `generator_expectations()`, so **hidden-unit training runs on the tensor-network,
   circuit and Pauli-propagation backends** (matches the dense Frechet route to 4e-16).
   The map also supplies `log Z`, so the loss *value* survives on those backends too.
-- **v0.13 (on `main`, not yet released)** — **one description of every generator set**:
+- **v0.13 (done)** — **one description of every generator set**:
   `pauli_pool` places Pauli words on a coupling graph (`"all"`, `"chain"`, `"ring"`,
   `"grid"`, `"star"`, or an explicit edge list), and `rbm_generators` covers the
   classical, semi-quantum and fully quantum restricted machines by the choice of
@@ -430,7 +430,9 @@ an exact oracle, and the suite (100+ tests) gates every change across seven tier
   accepts a probability vector, so `qbm.learn` on the tensor-network backend trains a
   20-qubit model. `learn_state` with hidden units now uses a fully quantum RBM.
   **Pauli propagation truncates after every gate**, as the reference implementation
-  does, so its cost follows the strings it retains and it runs past the dense ceiling.
+  does, so its cost follows the strings it retains and it runs past the dense ceiling;
+  a truncated state's distribution is its sampler's. VarQITE guards report the best
+  state that passed. Released as 0.13.0; see `CHANGELOG.md`.
 - **v0.14+ (next)** — Petz–Tsallis loss; metrology / Cramér–Rao module; a vectorised
   Pauli-propagation kernel; a cross-backend benchmark; docs site.
 

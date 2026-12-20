@@ -9,8 +9,8 @@ authors:
     orcid: "https://orcid.org/0009-0000-4739-0075"
 repository-code: "https://github.com/Michele-Minervini/qbmkit"
 url: "https://github.com/Michele-Minervini/qbmkit"
-version: 0.12.1
-date-released: "2026-08-07"
+version: 0.13.0
+date-released: "2026-12-20"
 abstract: >-
   qbmkit is a Python library for quantum Boltzmann machines (QBMs). It is built on a
   single object, the parameterized Gibbs state rho(theta) = exp(-G(theta))/Z, and a
