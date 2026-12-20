@@ -18,9 +18,15 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.9", "3.11", "3.13"]
+        python-version: ["3.11", "3.13"]
         extras: ["dev"]
         include:
+          # ubuntu-latest moved to Ubuntu 26.04, for which actions/setup-python has no
+          # Python 3.9 build ("The version '3.9' ... was not found for Ubuntu 26.04"),
+          # so the oldest supported Python runs on the previous LTS image
+          - os: ubuntu-24.04
+            python-version: "3.9"
+            extras: "dev"
           # the JAX backend needs NumPy >= 2, so exercise it on a modern Python only
           - os: ubuntu-latest
             python-version: "3.12"
